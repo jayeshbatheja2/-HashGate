@@ -1,0 +1,13 @@
+# basic
+python hashgate_name.py "http://xebec.cylabacademy.net:43929/profile/user/"
+
+# with wordlist + threads
+python hashgate_name.py "http://host/profile/user/" --wordlist names.txt --threads 30
+
+# numeric range + cookie + proxy (Burp)
+python hashgate_name.py "http://host/profile/user/" \
+    --range 0 5000 --cookie "session=xyz" \
+    --proxy http://127.0.0.1:8080 --out hits.json
+
+# different hash
+python hashgate_name.py "http://host/profile/user/" --algo sha256
